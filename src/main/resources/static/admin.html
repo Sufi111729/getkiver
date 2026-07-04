@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Admin - GetKiver</title>
+	<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+	<header class="topbar">
+		<div class="brand">
+			<span class="brand-mark">G</span>
+			<div><h1>Admin Panel</h1><p>Review provider registrations, claims, updates, and provider status.</p></div>
+			<nav class="top-actions"><a class="nav-button" href="/provider-login">Login</a></nav>
+		</div>
+	</header>
+	<main class="single-page">
+		<section class="search-panel">
+			<div class="admin-tabs">
+				<button data-view="providers" class="button secondary" type="button">Providers</button>
+				<button data-view="mobile-verifications" class="button secondary" type="button">Mobile Verifications</button>
+				<button data-view="registrations" class="button secondary" type="button">Registrations</button>
+				<button data-view="claims" class="button secondary" type="button">Claims</button>
+				<button data-view="updates" class="button secondary" type="button">Updates</button>
+			</div>
+			<form id="admin-search" class="provider-form compact-form">
+				<label><span>Search Providers</span><input id="admin-query" placeholder="Name, phone, category, status"></label>
+				<button class="button primary" type="submit">Search</button>
+			</form>
+			<div id="admin-message" class="message" hidden></div>
+		</section>
+		<section class="results-panel">
+			<div id="admin-list" class="admin-list"></div>
+		</section>
+	</main>
+	<script src="/admin.js"></script>
+</body>
+</html>

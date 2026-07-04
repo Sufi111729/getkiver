@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Claim Listing - GetKiver</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="topbar">
+		<div class="brand">
+			<span class="brand-mark">G</span>
+			<div><h1>Apni Listing Claim Karein</h1><p>Claim an existing imported business listing.</p></div>
+			<nav class="top-actions"><a class="nav-button" href="/partner">Add Business</a></nav>
+		</div>
+	</header>
+	<main class="single-page">
+		<section class="search-panel">
+			<div class="section-heading"><h2>Search Existing Listing</h2><p>Search by business name, phone, category, or location.</p></div>
+			<form id="claim-search-form" class="provider-form compact-form">
+				<label><span>Search</span><input id="claim-query" required placeholder="Malik Electricals"></label>
+				<button class="button primary" type="submit">Search</button>
+			</form>
+			<div id="claim-results" class="providers-grid mini-grid"></div>
+		</section>
+		<section id="claim-flow" class="results-panel" hidden>
+			<div class="progress"><span class="active">1 Select Listing</span><span>2 Mobile Verify Karein</span><span>3 Claim Details</span></div>
+			<div id="claim-message" class="message" hidden></div>
+			<form id="claim-otp-form" class="provider-form compact-form">
+				<label><span>Mobile Number</span><div class="phone-input"><select id="claim-country-code" aria-label="Country code"><option value="+91" selected>+91 India</option><option value="+1">+1 US/Canada</option><option value="+44">+44 UK</option><option value="+971">+971 UAE</option><option value="+61">+61 Australia</option><option value="+65">+65 Singapore</option></select><input id="claim-mobile" required placeholder="99110 08765"></div></label>
+				<button class="button primary" type="submit">Send OTP</button>
+			</form>
+			<form id="claim-verify-form" class="provider-form compact-form" hidden>
+				<label><span>OTP</span><input id="claim-otp" required maxlength="6"></label>
+				<button class="button primary" type="submit">Verify Mobile</button>
+			</form>
+			<form id="claim-form" class="provider-form registration-grid" hidden>
+				<label><span>Business Name</span><input name="businessName" required></label>
+				<label><span>Owner Name</span><input name="ownerName" required></label>
+				<label><span>Service Category</span><input name="serviceType" required></label>
+				<label><span>Service Sub-types</span><input name="serviceSubTypes" required placeholder="Fan Repair, House Wiring"></label>
+				<label><span>Address</span><input name="address" required></label>
+				<label><span>Latitude</span><input name="latitude" required type="number" step="any"></label>
+				<label><span>Longitude</span><input name="longitude" required type="number" step="any"></label>
+				<label><span>WhatsApp Number</span><div class="phone-input"><select name="whatsappCountryCode" aria-label="WhatsApp country code"><option value="+91" selected>+91 India</option><option value="+1">+1 US/Canada</option><option value="+44">+44 UK</option><option value="+971">+971 UAE</option><option value="+61">+61 Australia</option><option value="+65">+65 Singapore</option></select><input name="whatsappNumber" placeholder="99110 08765"></div></label>
+				<label><span>Working Hours</span><input name="workingHours"></label>
+				<label><span>Service Radius (km)</span><input name="serviceRadiusKm" type="number" min="1"></label>
+				<label><span>Shop Photo URL</span><input name="shopPhotoUrl"></label>
+				<label><span>Proof Photo URL</span><input name="proofImageUrl" placeholder="Shop board, visiting card, workplace photo"></label>
+				<label><span>Verification Video URL</span><input name="proofVideoUrl"></label>
+				<label class="full"><span>Business Description</span><textarea name="description"></textarea></label>
+				<button class="button primary full" type="submit">Submit Claim for Approval</button>
+			</form>
+		</section>
+	</main>
+	<script src="claim-listing.js"></script>
+</body>
+</html>

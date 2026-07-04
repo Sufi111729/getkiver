@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>GetKiver</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="topbar">
+		<div class="brand">
+			<span class="brand-mark">G</span>
+			<div>
+				<h1>GetKiver</h1>
+				<p>Find verified nearby service providers.</p>
+			</div>
+			<nav class="top-actions" aria-label="Business actions">
+				<span>Are you a Service Provider?</span>
+				<a class="nav-button" href="/partner">Add / Manage My Business</a>
+			</nav>
+		</div>
+	</header>
+
+	<main class="page">
+		<section class="search-panel" aria-labelledby="search-title">
+			<div class="section-heading">
+				<h2 id="search-title">Find Providers</h2>
+				<p>Choose a service and use your current location to search nearby providers.</p>
+			</div>
+
+			<form id="provider-form" class="provider-form" novalidate>
+				<label>
+					<span>Service Type</span>
+					<select id="serviceType" name="serviceType" required>
+						<option value="">Loading service types...</option>
+					</select>
+				</label>
+
+				<label>
+					<span>Service Sub-Type (Optional)</span>
+					<select id="subType" name="subType" disabled>
+						<option value="">Select service type first</option>
+					</select>
+				</label>
+
+				<label>
+					<span>Radius</span>
+					<input id="radius" name="radius" required type="number" min="1" max="100" value="10">
+				</label>
+
+				<div class="location-box">
+					<div>
+						<span class="field-title">Location</span>
+						<p id="location-status">Location not captured.</p>
+					</div>
+					<button id="location-button" class="button secondary" type="button">Take My Location</button>
+				</div>
+
+				<button id="submit-button" class="button primary" type="submit">Find Providers</button>
+			</form>
+		</section>
+
+		<section class="results-panel" aria-live="polite">
+			<div class="results-header">
+				<div>
+					<h2>Providers</h2>
+					<p id="result-summary">Select a service and capture your location.</p>
+				</div>
+				<div id="loading" class="loading" hidden>
+					<span class="spinner"></span>
+					<span>Searching</span>
+				</div>
+			</div>
+
+			<div id="message" class="message" hidden></div>
+			<button id="retry-button" class="button retry" type="button" hidden>Retry</button>
+			<div id="providers" class="providers-grid"></div>
+		</section>
+	</main>
+
+	<script src="api-client.js"></script>
+	<script src="app.js"></script>
+</body>
+</html>

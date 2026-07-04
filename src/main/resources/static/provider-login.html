@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Provider Login - GetKiver</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="topbar"><div class="brand"><span class="brand-mark">G</span><div><h1>Provider Login</h1><p>Mobile Verify Karein to manage your business.</p></div></div></header>
+	<main class="single-page narrow-page">
+		<section class="search-panel">
+			<div id="login-message" class="message" hidden></div>
+			<form id="login-send-form" class="provider-form">
+				<label><span>Mobile Number</span><div class="phone-input"><select id="login-country-code" aria-label="Country code"><option value="+91" selected>+91 India</option><option value="+1">+1 US/Canada</option><option value="+44">+44 UK</option><option value="+971">+971 UAE</option><option value="+61">+61 Australia</option><option value="+65">+65 Singapore</option></select><input id="login-phone" required placeholder="99110 08765"></div></label>
+				<button class="button primary" type="submit">Send OTP</button>
+			</form>
+			<form id="login-form" class="provider-form" hidden>
+				<label><span>OTP</span><input id="login-otp" required inputmode="numeric" maxlength="6"></label>
+				<button class="button primary" type="submit">Login</button>
+			</form>
+		</section>
+	</main>
+	<script src="provider-login.js"></script>
+</body>
+</html>

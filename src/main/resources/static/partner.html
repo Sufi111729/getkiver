@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Partner - GetKiver</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="topbar">
+		<div class="brand">
+			<span class="brand-mark">G</span>
+			<div>
+				<h1>Apna Business Add Karein</h1>
+				<p>Add or manage your service provider profile.</p>
+			</div>
+			<nav class="top-actions"><a class="nav-button" href="/">Customer Search</a><a class="nav-button" href="/provider-login">Provider Login</a></nav>
+		</div>
+	</header>
+	<main class="single-page">
+		<section class="search-panel">
+			<div class="section-heading">
+				<h2>Are you already listed?</h2>
+				<p>Choose the path that matches your business.</p>
+			</div>
+			<div class="choice-grid">
+				<a class="choice-card" href="/claim-listing">My business is already listed</a>
+				<button id="start-new" class="choice-card" type="button">Add my new business</button>
+			</div>
+		</section>
+		<section id="registration-flow" class="results-panel" hidden>
+			<div class="progress"><span class="active">1 Mobile Verify Karein</span><span>2 Business Details</span><span>3 Pending Verification</span></div>
+			<div id="partner-message" class="message" hidden></div>
+			<form id="otp-form" class="provider-form compact-form" novalidate>
+				<label>
+					<span>Mobile Number <b class="required-star">*</b></span>
+					<div class="phone-input">
+						<select id="mobileCountryCode" aria-label="Country code">
+							<option value="+91" selected>+91 India</option>
+						</select>
+						<input id="mobileNumber" required placeholder="99110 08765">
+					</div>
+					<small class="field-error" data-error-for="mobileNumber"></small>
+				</label>
+				<label id="otp-row" hidden>
+					<span>OTP <b class="required-star">*</b></span>
+					<input id="otp" required inputmode="numeric" maxlength="6">
+					<small class="field-error" data-error-for="otp"></small>
+				</label>
+				<div class="form-actions">
+					<button id="send-otp-button" class="button primary" type="button">Send OTP</button>
+					<button id="verify-otp-button" class="button primary" type="button" hidden>Verify OTP</button>
+				</div>
+			</form>
+			<form id="business-form" class="provider-form registration-grid" hidden novalidate>
+				<div class="success-box full">Mobile verified. Fill business details.</div>
+				<label><span>Mobile Number <b class="required-star">*</b></span><input name="primaryPhone" readonly><small class="field-hint">Verified, read-only</small><small class="field-error" data-error-for="primaryPhone"></small></label>
+				<label><span>Business Name <b class="required-star">*</b></span><input name="businessName" required minlength="2"><small class="field-error" data-error-for="businessName"></small></label>
+				<label><span>Owner Name <b class="required-star">*</b></span><input name="ownerName" required minlength="2"><small class="field-error" data-error-for="ownerName"></small></label>
+				<div class="catalog-picker service-type-picker">
+					<label for="service-type-search"><span>Service Type <b class="required-star">*</b></span></label>
+					<input type="hidden" name="serviceTypeId" id="serviceTypeId">
+					<input id="service-type-search" class="catalog-search" placeholder="Search service type..." autocomplete="off">
+					<div id="selected-service-type" class="selected-service-type">Select your service type</div>
+					<div id="service-type-options" class="service-type-options"></div>
+					<small class="field-error" data-error-for="serviceTypeId"></small>
+				</div>
+				<div id="service-subtype-section" class="catalog-picker full" hidden>
+					<label for="subtype-search"><span>Service Sub-Types <b class="required-star">*</b></span></label>
+					<input id="subtype-search" class="catalog-search" placeholder="Search services..." autocomplete="off">
+					<div id="subtype-options" class="subtype-grid"></div>
+					<div id="selected-subtype-count" class="selected-count">0 services selected</div>
+					<div id="selected-subtype-tags" class="selected-tags" hidden></div>
+					<small class="field-error" data-error-for="serviceSubTypeIds"></small>
+					<label id="custom-service-row" class="custom-service-row" hidden>
+						<span>Enter custom service <b class="required-star">*</b></span>
+						<input name="customServiceName" placeholder="Solar electrical panel repair">
+						<small class="field-error" data-error-for="customServiceName"></small>
+					</label>
+				</div>
+				<div class="location-picker full">
+					<div>
+						<span class="field-title">Business Location <b class="required-star">*</b></span>
+						<p id="selected-location">No location selected.</p>
+						<small class="field-error" data-error-for="location"></small>
+					</div>
+					<div class="location-actions">
+						<button id="use-current-location" class="button secondary" type="button">Use My Current Location</button>
+						<button id="search-address" class="button secondary" type="button">Search Address</button>
+						<button id="choose-on-map" class="button secondary" type="button">Choose on Map</button>
+					</div>
+				</div>
+				<label class="full"><span>Business Address <b class="required-star">*</b></span><input name="address" required><small class="field-error" data-error-for="address"></small></label>
+				<label><span>City <b class="required-star">*</b></span><input name="city" required><small class="field-error" data-error-for="city"></small></label>
+				<label><span>State <b class="required-star">*</b></span><input name="state" required><small class="field-error" data-error-for="state"></small></label>
+				<label><span>Service Radius (km) <b class="required-star">*</b></span><input name="serviceRadiusKm" required type="number" min="1" max="100" value="10"><small class="field-error" data-error-for="serviceRadiusKm"></small></label>
+				<label><span>WhatsApp Number (Optional)</span><div class="phone-input"><select name="whatsappCountryCode" aria-label="WhatsApp country code"><option value="+91" selected>+91 India</option><option value="+1">+1 US/Canada</option><option value="+44">+44 UK</option><option value="+971">+971 UAE</option><option value="+61">+61 Australia</option><option value="+65">+65 Singapore</option></select><input name="whatsappNumber" placeholder="99110 08765"></div><small class="field-error" data-error-for="whatsappNumber"></small></label>
+				<label><span>Email <b class="required-star">*</b></span><input name="email" required type="email"><small class="field-error" data-error-for="email"></small></label>
+				<label><span>Experience Years <b class="required-star">*</b></span><input name="experienceYears" required type="number" min="0" max="60"><small class="field-error" data-error-for="experienceYears"></small></label>
+				<label><span>Working Hours <b class="required-star">*</b></span><input name="workingHours" required placeholder="9 AM - 7 PM"><small class="field-error" data-error-for="workingHours"></small></label>
+				<label class="full"><span>Short Business Description</span><textarea name="description"></textarea></label>
+				<button class="button primary full" type="submit">Submit Business for Verification</button>
+			</form>
+			<div id="pending-status" class="success-box" hidden>
+				<h2>Verification Pending</h2>
+				<p>Your business details have been submitted for verification. You will be notified after review.</p>
+				<a class="button primary" href="/provider-login">Go to Provider Login</a>
+			</div>
+		</section>
+	</main>
+	<script src="api-client.js"></script>
+	<script src="partner.js"></script>
+</body>
+</html>

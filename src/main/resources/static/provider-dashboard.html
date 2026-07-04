@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Provider Dashboard - GetKiver</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header class="topbar">
+		<div class="brand">
+			<span class="brand-mark">G</span>
+			<div>
+				<h1>Provider Dashboard</h1>
+				<p>Manage availability, services, photos, and profile requests.</p>
+			</div>
+			<nav class="top-actions"><button id="logout" class="nav-button">Logout</button></nav>
+		</div>
+	</header>
+	<main class="single-page dashboard-grid">
+		<section class="search-panel">
+			<h2>My Business Profile</h2>
+			<div id="profile-card" class="profile-box"></div>
+			<form id="availability-form" class="provider-form">
+				<label><span>Current Availability</span><select id="availability"><option>AVAILABLE</option><option>BUSY</option><option>CLOSED</option><option>VACATION</option></select></label>
+				<button class="button primary" type="submit">Change Availability</button>
+			</form>
+		</section>
+		<section class="results-panel">
+			<h2>Profile Update Request</h2>
+			<div id="dashboard-message" class="message" hidden></div>
+			<form id="update-form" class="provider-form registration-grid">
+				<label><span>Business Name</span><input name="businessName" required></label>
+				<label><span>WhatsApp Number</span><input name="whatsappNumber"></label>
+				<div class="catalog-picker">
+					<label><span>Service Type</span></label>
+					<input type="hidden" name="serviceTypeId" id="dashboard-serviceTypeId">
+					<select id="dashboard-service-type">
+						<option value="">Loading service types...</option>
+					</select>
+				</div>
+				<div id="dashboard-subtype-section" class="catalog-picker full" hidden>
+					<label><span>Service Sub-Types</span></label>
+					<div id="dashboard-subtype-options" class="subtype-grid"></div>
+				</div>
+				<label><span>Address</span><input name="address" required></label>
+				<label><span>Latitude</span><input name="latitude" required type="number" step="any"></label>
+				<label><span>Longitude</span><input name="longitude" required type="number" step="any"></label>
+				<label><span>Service Radius (km)</span><input name="serviceRadiusKm" type="number"></label>
+				<label><span>Working Hours</span><input name="workingHours"></label>
+				<label><span>Shop Image URL</span><input name="shopImageUrl"></label>
+				<label class="full"><span>Description</span><textarea name="description"></textarea></label>
+				<button class="button primary full" type="submit">Submit Update Request</button>
+			</form>
+		</section>
+		<section class="results-panel full">
+			<h2>My Work Photos</h2>
+			<form id="photo-form" class="provider-form compact-form">
+				<label><span>Upload Work Photo</span><input id="work-photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+				<button class="button primary" type="submit">Upload Photo</button>
+			</form>
+		</section>
+		<section class="results-panel full">
+			<h2>Profile Update Requests</h2>
+			<div id="requests-list" class="request-list"></div>
+		</section>
+	</main>
+	<script src="api-client.js"></script>
+	<script src="provider-dashboard.js"></script>
+</body>
+</html>
